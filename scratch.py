@@ -1,12 +1,18 @@
 from agent import TinyAgent
 from llm import LLM
-from trajectory_wrapper import TrajectoryViewerWrapper
+from memory import Memory
 
-llm = LLM(model="gemma4:e4b")
-agent = TinyAgent(llm)
+llm = LLM(model="gemma3:4b")
+memory = Memory()
 
-response = agent.run("What is 2+2?")
+agent = TinyAgent(llm=llm, memory=memory)
+
+response = agent.run("Hi, I am Vipin. An Android developer.")
+
 print(response)
 
-viewer = TrajectoryViewerWrapper(agent.trajectory)
-print("Viewer saved to:", viewer.show())
+print("-----------------------------------------------------")
+response = agent.run("What was my name?")
+print(response)
+print("-----------------------------------------------------")
+print(agent.memory.get_messages())

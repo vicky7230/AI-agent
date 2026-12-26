@@ -11,12 +11,14 @@ class LLM:
         base_url: str = "http://localhost:11434/v1",
         api_key: str = "no_key",
         think: bool = False,
+        temperature: float | None = None,
     ):
         """Initialize the LLM with the given model."""
         self.base_url = base_url
         self.model = model
         self.api_key = api_key
         self.think = think
+        self.temperature = temperature
 
     def generate(
         self,
@@ -35,6 +37,10 @@ class LLM:
             body["tools"] = tools
         if not self.think:
             body["reasoning_effort"] = "none"
+        else:
+            body["reasoning_effort"] = "medium"
+        if self.temperature is not None:
+            body["temperature"] = self.temperature
 
         # Post to the OpenAI-compatible /chat/completions endpoint
         request = urllib.request.Request(
@@ -51,6 +57,7 @@ class LLM:
 
         # Extract message, tool_call, and metadata
         message = data["choices"][0]["message"]
+        reasoning = message.get("reasoning") or message.get("reasoning_effort")
         tool_calls = message.get("tool_calls")
         tool_call = tool_calls[0] if tool_calls else None
         metadata = {
@@ -61,7 +68,7 @@ class LLM:
 
         return Response(
             content=message.get("content"),
-            reasoning=message.get("reasoning"),
+            reasoning= reasoning,
             tool_call=tool_call,
             metadata=metadata,
         )
