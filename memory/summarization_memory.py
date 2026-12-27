@@ -1,5 +1,5 @@
-from llm import LLM
-from memory import Memory
+from llm.llm import LLM
+from memory.memory import Memory
 
 
 class SummarizationMemory(Memory):

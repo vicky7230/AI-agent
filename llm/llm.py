@@ -1,7 +1,7 @@
 import json
 import urllib.request
 
-from reponse import Response
+from llm.reponse import Response
 
 
 class LLM:

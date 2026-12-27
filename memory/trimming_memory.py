@@ -1,4 +1,4 @@
-from memory import Memory
+from memory.memory import Memory
 
 
 class TrimmingMemory(Memory):

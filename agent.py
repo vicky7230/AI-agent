@@ -1,6 +1,6 @@
-from llm import LLM
-from memory import Memory
-from trajectory import Trajectory
+from llm.llm import LLM
+from memory.memory import Memory
+from llm.trajectory import Trajectory
 
 
 class TinyAgent:
