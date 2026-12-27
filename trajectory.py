@@ -1,6 +1,5 @@
-from idlelib import query
-from step import Step
 from reponse import Response
+from step import Step
 
 
 class Trajectory:
