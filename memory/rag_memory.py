@@ -24,7 +24,7 @@ class RAGMemory(Memory):
 {context}
 
 Question: {content}"""
-            super().add(role, content, **kwargs)
+        super().add(role, content, **kwargs)
 
     def search(self, query: str) -> list[str]:
         """Return the top-k documents most similar to the query."""
